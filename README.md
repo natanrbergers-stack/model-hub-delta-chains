@@ -2,11 +2,11 @@
 
 **Which model should each model be stored against?** An operations research look at delta storage for families of fine-tuned LLMs.
 
-Model hubs like Hugging Face store tens of petabytes, and most of it is fine-tuned variants that differ only slightly from a base model. Recent systems work stores a model as a compressed XOR difference ("delta") against a similar model, which cuts storage by half or more ([ZipLLM](https://arxiv.org/abs/2505.06252), NSDI '26; [TensorHub](https://arxiv.org/abs/2604.17104), 2026). TensorHub stores a set of base tensors in full and every other tensor as a single delta from one of them.
+Model hubs like Hugging Face now store hundreds of petabytes of LLMs, and most of it is fine-tuned variants that differ only slightly from a base model. Recent systems work stores a model as a compressed XOR difference ("delta") against a similar model, which cuts storage by half or more ([ZipLLM](https://arxiv.org/abs/2505.06252), NSDI '26; [TensorDex](https://arxiv.org/abs/2604.17104), SOSP '26, [code](https://github.com/ds2-lab/TensorDex); earlier preprint versions were titled TensorHub). TensorDex stores base tensors in full and every other tensor as a delta against a base, and frames choosing the bases as a facility location problem.
 
-This repo asks how much more you save if a delta may be stored against another delta, as long as no model needs more than *L* deltas to rebuild.
+This repo asks how much more you save if a model may reference another model that is itself stored as a delta, as long as no model needs more than *L* deltas to rebuild.
 
-**Preliminary result** (125 models from the Qwen2.5-0.5B family, 8 sampled tensors each, each tensor planned separately): chains of up to 3 deltas save **about 5–6%** more storage than the best one-hop plan. Two levels already give about 4.3%. Choosing a base per tensor instead of per model adds only about 1.5%.
+**Preliminary result** (125 models from the Qwen2.5-0.5B family, 8 sampled tensors each, each tensor planned separately): chains of up to 3 deltas save a further **5.0%** of storage compared with the optimal one-hop plan, and the gain is proven to be at most **5.9%**. Two levels already give about 4.3%. Choosing a base per tensor instead of per model adds only about 1.5%.
 
 > This is one family of small models and sampled slices, not whole models. Treat it as a data point, not a general claim.
 
