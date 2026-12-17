@@ -1,0 +1,508 @@
+{
+  "settings": {
+    "selection": "selection.json",
+    "out": "hf_delta_output",
+    "cache": null,
+    "max_chain": 3,
+    "milp_seconds": 60,
+    "knn": 0,
+    "blocks": 1,
+    "costs_only": false,
+    "from_costs": null,
+    "from_tensor_costs": null,
+    "selftest": false,
+    "solver": "scipy"
+  },
+  "solver": "scipy",
+  "skipped": {
+    "Prickly-Labs/Shehab-0.5B-Instruct-v0.1a": "FileNotFoundError: no safetensors weights",
+    "BounharAbdelaziz/Al-Atlas-LLM-0.5B": "FileNotFoundError: no safetensors weights",
+    "ovi-distill/JwithDirect_lr__q25_0.5b_ovi_direct_lr1e-6__s0": "FileNotFoundError: no safetensors weights",
+    "ovi-distill/SizeDirect_main__gsm8k_q25_0.5b_t1.5b_ovi_direct_lr3e-5__s1": "FileNotFoundError: no safetensors weights",
+    "ovi-distill/SizeDirect_main__math_q25_0.5b_t7b_ovi_direct_lr3e-5__s2": "FileNotFoundError: no safetensors weights"
+  },
+  "whole_model": {
+    "A declared parent": {
+      "cost": 198595132.0,
+      "max_chain": 4
+    },
+    "unlimited (Edmonds)": {
+      "cost": 109765383.0,
+      "lower": 109765383.0,
+      "max_chain": 13,
+      "method": "exact",
+      "seconds": 9.41
+    },
+    "chains <= 1": {
+      "cost": 117881145.0,
+      "lower": 117881145.0,
+      "gap": 0.0,
+      "heuristic": 128664659.0,
+      "heuristic_seconds": 1.69,
+      "max_chain": 1,
+      "full_copies": 7,
+      "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "seconds": 2.43
+    },
+    "chains <= 2": {
+      "cost": 113524673.0,
+      "lower": 111613578.0,
+      "gap": 0.0168,
+      "heuristic": 113663242.0,
+      "heuristic_seconds": 2.08,
+      "max_chain": 2,
+      "full_copies": 6,
+      "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+      "seconds": 62.31
+    },
+    "chains <= 3": {
+      "cost": 113152048.0,
+      "lower": 109765383.0,
+      "gap": 0.0299,
+      "heuristic": 113870622.0,
+      "heuristic_seconds": 1.87,
+      "max_chain": 3,
+      "full_copies": 5,
+      "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+      "seconds": 62.25
+    }
+  },
+  "per_tensor": [
+    {
+      "tensor": "mlp L0",
+      "unique": 93,
+      "plans": {
+        "A declared parent": {
+          "cost": 18946136.0,
+          "max_chain": 3
+        },
+        "unlimited (Edmonds)": {
+          "cost": 12959798.0,
+          "lower": 12959798.0,
+          "max_chain": 9,
+          "method": "exact",
+          "seconds": 4.3
+        },
+        "chains <= 1": {
+          "cost": 13848528.0,
+          "lower": 13848528.0,
+          "gap": 0.0,
+          "heuristic": 15245977.0,
+          "heuristic_seconds": 1.69,
+          "max_chain": 1,
+          "full_copies": 7,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 1.9
+        },
+        "chains <= 2": {
+          "cost": 13196807.0,
+          "lower": 13133752.0,
+          "gap": 0.0048,
+          "heuristic": 13483411.0,
+          "heuristic_seconds": 1.25,
+          "max_chain": 2,
+          "full_copies": 4,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.35
+        },
+        "chains <= 3": {
+          "cost": 13128445.0,
+          "lower": 12959798.0,
+          "gap": 0.0128,
+          "heuristic": 13129743.0,
+          "heuristic_seconds": 1.35,
+          "max_chain": 3,
+          "full_copies": 3,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.75
+        }
+      }
+    },
+    {
+      "tensor": "mlp L7",
+      "unique": 94,
+      "plans": {
+        "A declared parent": {
+          "cost": 19329512.0,
+          "max_chain": 3
+        },
+        "unlimited (Edmonds)": {
+          "cost": 13460103.0,
+          "lower": 13460103.0,
+          "max_chain": 7,
+          "method": "exact",
+          "seconds": 3.46
+        },
+        "chains <= 1": {
+          "cost": 14334329.0,
+          "lower": 14334329.0,
+          "gap": 0.0,
+          "heuristic": 15730519.0,
+          "heuristic_seconds": 1.22,
+          "max_chain": 1,
+          "full_copies": 7,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 1.41
+        },
+        "chains <= 2": {
+          "cost": 13698220.0,
+          "lower": 13634644.0,
+          "gap": 0.0046,
+          "heuristic": 14030786.0,
+          "heuristic_seconds": 1.36,
+          "max_chain": 2,
+          "full_copies": 4,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.49
+        },
+        "chains <= 3": {
+          "cost": 13619967.0,
+          "lower": 13460103.0,
+          "gap": 0.0117,
+          "heuristic": 13622130.0,
+          "heuristic_seconds": 2.39,
+          "max_chain": 3,
+          "full_copies": 3,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 62.6
+        }
+      }
+    },
+    {
+      "tensor": "mlp L15",
+      "unique": 96,
+      "plans": {
+        "A declared parent": {
+          "cost": 19998912.0,
+          "max_chain": 3
+        },
+        "unlimited (Edmonds)": {
+          "cost": 13835874.0,
+          "lower": 13835874.0,
+          "max_chain": 15,
+          "method": "exact",
+          "seconds": 3.76
+        },
+        "chains <= 1": {
+          "cost": 14698188.0,
+          "lower": 14698188.0,
+          "gap": 0.0,
+          "heuristic": 16120495.0,
+          "heuristic_seconds": 1.21,
+          "max_chain": 1,
+          "full_copies": 7,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 1.43
+        },
+        "chains <= 2": {
+          "cost": 14068777.0,
+          "lower": 14009710.0,
+          "gap": 0.0042,
+          "heuristic": 14150146.0,
+          "heuristic_seconds": 2.15,
+          "max_chain": 2,
+          "full_copies": 4,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 62.31
+        },
+        "chains <= 3": {
+          "cost": 14005643.0,
+          "lower": 13835874.0,
+          "gap": 0.0121,
+          "heuristic": 14102683.0,
+          "heuristic_seconds": 1.39,
+          "max_chain": 3,
+          "full_copies": 3,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 62.93
+        }
+      }
+    },
+    {
+      "tensor": "mlp L23",
+      "unique": 95,
+      "plans": {
+        "A declared parent": {
+          "cost": 19495934.0,
+          "max_chain": 3
+        },
+        "unlimited (Edmonds)": {
+          "cost": 13470768.0,
+          "lower": 13470768.0,
+          "max_chain": 9,
+          "method": "exact",
+          "seconds": 4.81
+        },
+        "chains <= 1": {
+          "cost": 14417196.0,
+          "lower": 14417196.0,
+          "gap": 0.0,
+          "heuristic": 16449974.0,
+          "heuristic_seconds": 1.21,
+          "max_chain": 1,
+          "full_copies": 8,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 1.41
+        },
+        "chains <= 2": {
+          "cost": 13742172.0,
+          "lower": 13741194.0,
+          "gap": 0.0001,
+          "heuristic": 13977856.0,
+          "heuristic_seconds": 1.35,
+          "max_chain": 2,
+          "full_copies": 4,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 61.05
+        },
+        "chains <= 3": {
+          "cost": 13660265.0,
+          "lower": 13470768.0,
+          "gap": 0.0139,
+          "heuristic": 13670039.0,
+          "heuristic_seconds": 1.78,
+          "max_chain": 3,
+          "full_copies": 3,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 62.16
+        }
+      }
+    },
+    {
+      "tensor": "attn L3",
+      "unique": 98,
+      "plans": {
+        "A declared parent": {
+          "cost": 21138790.0,
+          "max_chain": 2
+        },
+        "unlimited (Edmonds)": {
+          "cost": 15493157.0,
+          "lower": 15493157.0,
+          "max_chain": 15,
+          "method": "exact",
+          "seconds": 3.75
+        },
+        "chains <= 1": {
+          "cost": 16270675.0,
+          "lower": 16270675.0,
+          "gap": 0.0,
+          "heuristic": 17706523.0,
+          "heuristic_seconds": 1.25,
+          "max_chain": 1,
+          "full_copies": 8,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 1.46
+        },
+        "chains <= 2": {
+          "cost": 15712602.0,
+          "lower": 15673410.0,
+          "gap": 0.0025,
+          "heuristic": 15977637.0,
+          "heuristic_seconds": 1.3,
+          "max_chain": 2,
+          "full_copies": 5,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.45
+        },
+        "chains <= 3": {
+          "cost": 15615518.0,
+          "lower": 15493157.0,
+          "gap": 0.0078,
+          "heuristic": 15734779.0,
+          "heuristic_seconds": 1.42,
+          "max_chain": 3,
+          "full_copies": 3,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.58
+        }
+      }
+    },
+    {
+      "tensor": "attn L11",
+      "unique": 99,
+      "plans": {
+        "A declared parent": {
+          "cost": 20795766.0,
+          "max_chain": 2
+        },
+        "unlimited (Edmonds)": {
+          "cost": 14928891.0,
+          "lower": 14928891.0,
+          "max_chain": 10,
+          "method": "exact",
+          "seconds": 4.07
+        },
+        "chains <= 1": {
+          "cost": 15741976.0,
+          "lower": 15741976.0,
+          "gap": 0.0,
+          "heuristic": 17222341.0,
+          "heuristic_seconds": 2.2,
+          "max_chain": 1,
+          "full_copies": 8,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 2.56
+        },
+        "chains <= 2": {
+          "cost": 15190469.0,
+          "lower": 15095328.0,
+          "gap": 0.0063,
+          "heuristic": 15295736.0,
+          "heuristic_seconds": 1.7,
+          "max_chain": 2,
+          "full_copies": 4,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.8
+        },
+        "chains <= 3": {
+          "cost": 15057809.0,
+          "lower": 14928891.0,
+          "gap": 0.0086,
+          "heuristic": 15241060.0,
+          "heuristic_seconds": 1.44,
+          "max_chain": 3,
+          "full_copies": 3,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.79
+        }
+      }
+    },
+    {
+      "tensor": "attn L19",
+      "unique": 99,
+      "plans": {
+        "A declared parent": {
+          "cost": 20525711.0,
+          "max_chain": 2
+        },
+        "unlimited (Edmonds)": {
+          "cost": 14569937.0,
+          "lower": 14569937.0,
+          "max_chain": 13,
+          "method": "exact",
+          "seconds": 4.62
+        },
+        "chains <= 1": {
+          "cost": 15395206.0,
+          "lower": 15395206.0,
+          "gap": 0.0,
+          "heuristic": 16984689.0,
+          "heuristic_seconds": 1.23,
+          "max_chain": 1,
+          "full_copies": 8,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 1.44
+        },
+        "chains <= 2": {
+          "cost": 14845976.0,
+          "lower": 14770315.0,
+          "gap": 0.0051,
+          "heuristic": 14885087.0,
+          "heuristic_seconds": 1.39,
+          "max_chain": 2,
+          "full_copies": 5,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.53
+        },
+        "chains <= 3": {
+          "cost": 14746176.0,
+          "lower": 14569937.0,
+          "gap": 0.012,
+          "heuristic": 14746176.0,
+          "heuristic_seconds": 2.56,
+          "max_chain": 3,
+          "full_copies": 4,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 62.85
+        }
+      }
+    },
+    {
+      "tensor": "embedding",
+      "unique": 88,
+      "plans": {
+        "A declared parent": {
+          "cost": 16353289.0,
+          "max_chain": 3
+        },
+        "unlimited (Edmonds)": {
+          "cost": 10456778.0,
+          "lower": 10456778.0,
+          "max_chain": 12,
+          "method": "exact",
+          "seconds": 2.93
+        },
+        "chains <= 1": {
+          "cost": 11350033.0,
+          "lower": 11350033.0,
+          "gap": 0.0,
+          "heuristic": 13015688.0,
+          "heuristic_seconds": 1.1,
+          "max_chain": 1,
+          "full_copies": 7,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 1.28
+        },
+        "chains <= 2": {
+          "cost": 10643211.0,
+          "lower": 10643210.999999994,
+          "gap": 0.0,
+          "heuristic": 11017256.0,
+          "heuristic_seconds": 1.48,
+          "max_chain": 2,
+          "full_copies": 3,
+          "method": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "seconds": 38.53
+        },
+        "chains <= 3": {
+          "cost": 10525355.0,
+          "lower": 10456778.0,
+          "gap": 0.0065,
+          "heuristic": 10621349.0,
+          "heuristic_seconds": 1.34,
+          "max_chain": 3,
+          "full_copies": 3,
+          "method": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "seconds": 61.55
+        }
+      }
+    }
+  ],
+  "per_tensor_totals": {
+    "A declared parent": {
+      "cost": 156584050.0,
+      "max_chain": 3,
+      "gap": 0.0
+    },
+    "unlimited (Edmonds)": {
+      "cost": 109175306.0,
+      "lower": 109175306.0,
+      "max_chain": 15,
+      "gap": 0.0
+    },
+    "chains <= 1": {
+      "cost": 116056131.0,
+      "lower": 116056131.0,
+      "max_chain": 1,
+      "gap": 0.0
+    },
+    "chains <= 2": {
+      "cost": 111098234.0,
+      "lower": 110701564.0,
+      "max_chain": 2,
+      "gap": 0.0036
+    },
+    "chains <= 3": {
+      "cost": 110359178.0,
+      "lower": 109175306.0,
+      "max_chain": 3,
+      "gap": 0.0107
+    }
+  },
+  "chain_gain_vs_optimal_one_hop": {
+    "at_least": 0.0491,
+    "at_most": 0.0593
+  },
+  "verdict": "BORDERLINE"
+}

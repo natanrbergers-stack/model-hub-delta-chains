@@ -1,0 +1,7 @@
+numpy
+scipy
+networkx
+zstandard
+requests
+# optional, only for --solver highspy
+# highspy
